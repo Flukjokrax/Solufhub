@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-bg-start: var(--bg-start);
+  --color-bg-end: var(--bg-end);
+  --color-text-main: var(--text-main);
+  --color-card-bg: var(--card-bg);
+  --color-border-subtle: var(--border-subtle);
+  --color-header-bg: var(--header-bg);
+}
+
+:root {
+  /* Dark Theme (Default) */
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --bg-start: #0f172a;
+  --bg-end: #1e293b;
+  --text-main: #f8fafc;
+  --card-bg: rgba(15, 23, 42, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --header-bg: rgba(15, 23, 42, 0.8);
+}
+
+.theme-light {
+  --primary: #4f46e5;
+  --secondary: #7c3aed;
+  --bg-start: #f8fafc;
+  --bg-end: #f1f5f9;
+  --text-main: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --header-bg: rgba(248, 250, 252, 0.8);
+}
+
+.theme-midnight {
+  --primary: #10b981;
+  --secondary: #06b6d4;
+  --bg-start: #000000;
+  --bg-end: #0a0a0a;
+  --text-main: #ecfdf5;
+  --card-bg: rgba(10, 10, 10, 0.7);
+  --border-subtle: rgba(16, 185, 129, 0.2);
+  --header-bg: rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  body {
+    @apply min-h-screen overflow-x-hidden transition-colors duration-500;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text-main);
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-secondary;
+  }
+
+  .wallet-card {
+    @apply transition-all duration-300 border border-border-subtle hover:translate-y-[-5px] hover:shadow-2xl;
+    background-color: var(--card-bg);
+  }
+
+  .chain-badge {
+    @apply bg-linear-to-r from-primary to-secondary rounded-full px-3 py-0.5 text-[0.75rem] font-semibold m-0.5 text-white;
+  }
+}
+
+@keyframes floating {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-floating {
+  animation: floating 3s ease-in-out infinite;
+}
